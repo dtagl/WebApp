@@ -34,92 +34,89 @@ public class WebAppControllers:ControllerBase
     public async Task<Showtime> GetShowtimeAsync([FromQuery] int showtimeId)
     {
         
-        return _showtimeService.GetById(showtimeId);
+        return await _showtimeService.GetByIdAsync(showtimeId);
     }
 
     [HttpPost("/Create-Movie")]
-    public IActionResult CreateMovie([FromBody] Movie movie)
+    public async Task<int> CreateMovie([FromBody] Movie movie)
     {
-        _movieService.Add(movie);
-        return Ok(movie);
+        return await _movieService.AddAsync(movie);
     }
     [HttpPost("/Create-Hall")]
-    public IActionResult CreateHall([FromBody] Hall hall)
+    public async Task<int> CreateHall([FromBody] Hall hall)
     {
-        _hallService.Add(hall);
-        return Ok(hall);
+        return await _hallService.AddAsync(hall);
     }
     [HttpPost("/Create-Showtime")]
-    public IActionResult CreateShowtime([FromBody] Showtime showtime)
+    public async Task<int> CreateShowtime([FromBody] Showtime showtime)
     {
-        _showtimeService.Add(showtime);
-        return Ok(showtime);
+        
+        return await _showtimeService.AddAsync(showtime);
     }
 
     [HttpDelete("/Remove-movie-by-id")]
     public IActionResult RemoveMovieById([FromQuery] int id)
     {
-        _movieService.Delete(id);
+        _movieService.DeleteAsync(id);
         return Ok(id);
     }
     [HttpDelete("/Remove-hall-by-id")]
     public IActionResult RemoveHallById([FromQuery] int id)
     {
-        _hallService.Delete(id);
+        _hallService.DeleteAsync(id);
         return Ok(id);
     }
     [HttpDelete("/Remove-showtime-by-id")]
     public IActionResult RemoveShowtimeById([FromQuery] int id)
     {
-        _showtimeService.Delete(id);
+        _showtimeService.DeleteAsync(id);
         return Ok(id);
     }
     [HttpPut("/Update-Movie-by-id")]
-    public IActionResult UpdateMovieById([FromBody] Movie movie)
+    public async Task<int> UpdateMovieById([FromBody] Movie movie)
     {
-        _movieService.Update(movie);
-        return Ok(movie);
+        return await  _movieService.AddAsync(movie);    
     }
     [HttpPut("/Update-Hall-by-id")]
-    public IActionResult UpdateHallById([FromBody] Hall hall)
+    public async Task<int> UpdateHallById([FromBody] Hall hall)
     {
-        _hallService.Update(hall);
-        return Ok(hall);
+        return await _hallService.UpdateAsync(hall);
+
     }
     [HttpPut("/Update-Showtime-by-id")]
-    public IActionResult UpdateShowtimeById([FromBody] Showtime showtime)
+    public async Task<int> UpdateShowtimeById([FromBody] Showtime showtime)
     {
-        _showtimeService.Update(showtime);
-        return Ok(showtime);
+        return await _showtimeService.UpdateAsync(showtime);
+
     }
 
     [HttpPost("/Sell-Ticket")]
     public IActionResult SellTicket([FromBody] Ticket ticket)
     {
-        _ticketService.SellTicket(ticket);
+        _ticketService.SellTicketAsync(ticket);
         return Ok(ticket);
     }
 
     [HttpGet("/Get-Movies-By-Genre")]
-    public List<Movie> GetMoviesByGenreAction()
+    public async Task<List<Movie>> GetMoviesByGenreAction()
     {
-        return _ticketService.GetMoviesByGenre();
+        return await _ticketService.GetMoviesByGenreAsync();
     }
 
     [HttpGet("/Get-Movies-By-Date")]
-    public List<Movie> GetMoviesByDateAction()
+    public async Task<List<Movie>> GetMoviesByDateAction()
     {
-        return _ticketService.GetMoviesByDate();
+        return await _ticketService.GetMoviesByDateAsync();
     }
 
     [HttpGet("/Get-Movies-By-Popularity")]
-    public List<Movie> GetMoviesByPopularityAction()
+    public async Task<List<Movie>> GetMoviesByPopularityAction()
     {
-        return _ticketService.GetMoviesByPopularity();
+        return await _ticketService.GetMoviesByPopularityAsync();
     }
     [HttpGet("/Get-Hall-stats")]
-    public List<int> HallStatisticAction([FromQuery ]int id)
+    public async Task<List<int>> HallStatisticAction([FromQuery ]int id)
     {
-        return _ticketService.HallStatistics();
+        return await _ticketService.HallStatisticsAsync();
     }
 }

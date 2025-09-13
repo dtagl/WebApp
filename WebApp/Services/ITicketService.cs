@@ -50,7 +50,7 @@ public class TicketService:ITicketService
 
     public async Task<List<int>> HallStatisticsAsync()
     {
-        var sql = "Select s.Count(*) as c, s.HallId, h.Capacity-c as svobodno from Showtimes as s join Halls as h on s.HallId=h.Id";
+        var sql = "Select Count(*) as c, s.HallId, h.Capacity-Count(*) as svobodno from Showtimes as s join Halls as h on s.HallId=h.Id GROUP BY s.HallId, h.capacity";
         using var con = _context.newConnection();
         var result=await con.QueryAsync<int>(sql);
         return result.ToList();

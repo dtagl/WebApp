@@ -5,10 +5,10 @@ namespace WebApp.Services;
 
 public interface IShowtimeService
 {
-    public Showtime GetById(int id);
-    public int Add(Showtime hall);
-    public int Update(Showtime hall);
-    public void Delete(int id);
+    public Task<Showtime> GetByIdAsync(int id);
+    public Task<int> AddAsync(Showtime hall);
+    public Task<int> UpdateAsync(Showtime hall);
+    public Task DeleteAsync(int id);
 }
 
 public class ShowtimeService : IShowtimeService
@@ -19,13 +19,14 @@ public class ShowtimeService : IShowtimeService
     {
         _context = context;
     }
-    public Showtime GetById(int id)
+    public async Task<Showtime> GetByIdAsync(int id)
     {
         var sql=@"Select * from Showtimes where Id = @Id";
-        return _context.newConnection().QueryFirstOrDefault<Showtime>(sql, new { Id = id });
+        var con = _context.newConnection();
+        return await con.QueryFirstOrDefaultAsync<Showtime>(sql, new { Id = id });
     }
 
-    public int Add(Showtime showtime)
+    public async Task<int> AddAsync(Showtime showtime)
     {
         int MovieId = showtime.MovieId;
         int HallId = showtime.HallId;
@@ -33,10 +34,11 @@ public class ShowtimeService : IShowtimeService
         decimal BasePrice = showtime.BasePrice;
         
         var sql = @"Insert into Showtimes(MovieId,HallId,StartsAt,BasePrice) values(@MovieId,@HallId,@StartsAt,@BasePrice)";
-        return _context.newConnection().Execute(sql,showtime);
+        var con = _context.newConnection();
+        return await con.ExecuteAsync(sql,showtime);
     }
 
-    public int Update(Showtime showtime)
+    public async Task<int> UpdateAsync(Showtime showtime)
     {
         int showtimeId = showtime.Id;
         int movieId = showtime.MovieId;
@@ -44,13 +46,15 @@ public class ShowtimeService : IShowtimeService
         DateTime startsAt = showtime.StartsAt;
         decimal BasePrice = showtime.BasePrice;
         var sql = @"Update Showtimes set MovieId=@movieId,HallId=@hallId,StartsAt=@startsAt,BasePrice=@BasePrice where Id = @Id";
-        return _context.newConnection().Execute(sql,showtime);
+        var con= _context.newConnection();
+        return await con.ExecuteAsync(sql,showtime);
     }
 
-    public void Delete(int id)
+    public async Task DeleteAsync(int id)
     {
         int Id=id;
         var sql = @"Delete from Showtimes where Id = @Id";
-        _context.newConnection().Execute(sql,Id);
+        var con = _context.newConnection();
+        con.ExecuteAsync(sql,Id);
     }
 }
